@@ -59,7 +59,27 @@ int main(int argc, char *argv[])
             }}
         }
     })}
+    {"choices", json::array({
+        {
+            {"message", {
+                {"role", "assistant"},
+                {"content", ""},
+                {"tool_calls", json::array({
+                    {
+                        {"name", "Read"},
+                        {"arguments", {
+                            {"file_path", "/path/to/file.txt"}
+                        }}
+                    }
+                })},
+                {"finish_reason", "tool_calls"}
+            }}
+
+        }
+    })}
 };
+
+
 
             cpr::Response response = cpr::Post(
                 cpr::Url{base_url + "/chat/completions"},
