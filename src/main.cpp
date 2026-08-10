@@ -59,22 +59,28 @@ int main(int argc, char *argv[])
             }}
         }
     })}
-    {"choices", json::array({
+   json request_body = {
+    {"model", "anthropic/claude-haiku-4.5"},
+    {"messages", json::array({
+        {{"role", "user"}, {"content", prompt}}
+    })},
+    {"tools", json::array({
         {
-            {"message", {
-                {"role", "assistant"},
-                {"content", ""},
-                {"tool_calls", json::array({
-                    {
-                        {"name", "Read"},
-                        {"arguments", {
-                            {"file_path", "/path/to/file.txt"}
+            {"type", "function"},
+            {"function", {
+                {"name", "Read"},
+                {"description", "Read a file from the local filesystem"},
+                {"parameters", {
+                    {"type", "object"},
+                    {"properties", {
+                        {"file_path", {
+                            {"type", "string"},
+                            {"description", "The path to the file to read"}
                         }}
-                    }
-                })},
-                {"finish_reason", "tool_calls"}
+                    }},
+                    {"required", json::array({"file_path"})}
+                }}
             }}
-
         }
     })}
 };
